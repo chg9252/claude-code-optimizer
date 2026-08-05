@@ -1,41 +1,41 @@
-# Codex Platform Guide
+# Codex 플랫폼 가이드
 
-## Output paths
+## 출력 경로
 
-| Template | Target |
-|----------|--------|
-| `templates/codex/AGENTS.md.partial` | `AGENTS.md` (project root, merge) |
+| 템플릿 | 대상 |
+|--------|------|
+| `templates/codex/AGENTS.md.partial` | `AGENTS.md` (프로젝트 루트, 병합) |
 
-Fallback: if user prefers Codex-only `instructions.md`, append equivalent agent block there using the same delimiter convention.
+폴백: 사용자가 Codex 전용 `instructions.md`를 선호하면, 같은 구분자 규약으로 동등한 에이전트 블록을 거기에 추가한다.
 
-## AGENTS.md agent format
+## AGENTS.md 에이전트 포맷
 
 ```markdown
 ## reviewer
 
-description: Expert code review. Use before commits or PRs.
+description: 전문 코드 리뷰. 커밋이나 PR 전에 사용.
 tools: read, bash
 model: gpt-5.3-codex
 
-You are a senior code reviewer...
+당신은 시니어 코드 리뷰어입니다...
 ```
 
-Or YAML-style frontmatter under `###` headings — match existing project `AGENTS.md` style when merging.
+또는 `###` 헤딩 아래 YAML 스타일 frontmatter. 병합 시 기존 프로젝트 `AGENTS.md` 스타일에 맞춘다.
 
-## Partial merge: AGENTS.md
+## 부분 병합: AGENTS.md
 
-1. Detect existing `AGENTS.md` style (heading level, field format).
-2. Insert or replace delimited block:
+1. 기존 `AGENTS.md` 스타일 감지(헤딩 레벨, 필드 포맷).
+2. 구분자 블록 삽입 또는 교체:
    ```markdown
    <!-- agent-model-optimizer:start -->
    ...
    <!-- agent-model-optimizer:end -->
    ```
-3. Per-agent merge: if agent heading exists and policy is `field-merge`, update `model:` only.
+3. 에이전트별 병합: 에이전트 헤딩이 있고 정책이 `field-merge`면 `model:`만 갱신.
 
-## Generation checklist
+## 생성 체크리스트
 
-- [ ] Substitute `{{TIER_*}}` from catalog
-- [ ] Merge partial into `AGENTS.md`
-- [ ] Include default three agents (+ optional if requested)
-- [ ] Do not write `.cursor/` or `.claude/` files in the same run
+- [ ] 카탈로그의 `{{TIER_*}}` 치환
+- [ ] partial을 `AGENTS.md`에 병합
+- [ ] 기본 3개 에이전트 포함 (+ 요청 시 선택)
+- [ ] 같은 실행에서 `.cursor/`나 `.claude/` 파일을 쓰지 않음

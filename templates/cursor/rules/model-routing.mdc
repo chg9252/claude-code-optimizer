@@ -1,38 +1,38 @@
 ---
-description: Model and subagent routing — delegate lightweight work to fast paths
+description: 모델·서브에이전트 라우팅. 가벼운 작업은 빠른 경로로 위임한다
 alwaysApply: true
 ---
 
-# Model routing
+# 모델 라우팅
 
-Match delegation to task type. Do not use `generalPurpose` for simple search or shell work.
+위임을 작업 유형에 맞춘다. 단순 검색이나 셸 작업에 `generalPurpose`를 쓰지 않는다.
 
-## Built-in subagents (prefer these)
+## 내장 서브에이전트 (이걸 우선)
 
-| Task | Use | Why |
-|------|-----|-----|
-| File search, codebase map, keyword lookup | `explore` | Product-optimized fast exploration |
-| Terminal, git, npm, CI, scripts | `shell` | Isolated command execution |
-| Bug-focused review (user asks) | `bugbot` | Specialized review |
-| Security review (user asks) | `security-review` | Specialized review |
-| Multi-step implementation needing varied tools | `generalPurpose` | Only when no narrower agent fits |
+| 작업 | 사용 | 이유 |
+|------|------|------|
+| 파일 검색, 코드베이스 파악, 키워드 조회 | `explore` | 제품 최적화된 빠른 탐색 |
+| 터미널, git, npm, CI, 스크립트 | `shell` | 격리된 명령 실행 |
+| 버그 중심 리뷰 (사용자 요청) | `bugbot` | 전문 리뷰 |
+| 보안 리뷰 (사용자 요청) | `security-review` | 전문 리뷰 |
+| 다양한 도구가 필요한 다단계 구현 | `generalPurpose` | 더 좁은 에이전트가 없을 때만 |
 
-## Custom project agents (`.cursor/agents/`)
+## 커스텀 프로젝트 에이전트 (`.cursor/agents/`)
 
-| Task | Agent | Model tier |
-|------|-------|------------|
-| Team exploration rules | `explorer` | fast |
-| Code review before PR / after edits | `reviewer` | balanced-thinking |
-| Write or fix tests | `tester` | balanced |
-| Security audit (if installed) | `security-auditor` | high-thinking |
-| Architecture / migration (if installed) | `architect` | high-thinking |
-| Docs (if installed) | `docs-writer` | fast |
+| 작업 | 에이전트 | 모델 등급 |
+|------|----------|-----------|
+| 팀 탐색 규칙 | `explorer` | fast |
+| PR 전 / 편집 후 코드 리뷰 | `reviewer` | balanced-thinking |
+| 테스트 작성·수정 | `tester` | balanced |
+| 보안 감사 (설치 시) | `security-auditor` | high-thinking |
+| 아키텍처 / 마이그레이션 (설치 시) | `architect` | high-thinking |
+| 문서 (설치 시) | `docs-writer` | fast |
 
-When launching custom agents via Task, pass the `model` from the agent frontmatter.
+Task로 커스텀 에이전트를 띄울 때 에이전트 frontmatter의 `model`을 넘긴다.
 
-## Rules
+## 규칙
 
-1. Search → `explore` or `explorer`, not `generalPurpose`
-2. Commands → `shell`, not main session
-3. Review → `reviewer` or `bugbot`, not full parent model by default
-4. Reserve premium models for security and architecture work
+1. 검색 → `generalPurpose`가 아니라 `explore` 또는 `explorer`
+2. 명령 → 메인 세션이 아니라 `shell`
+3. 리뷰 → 기본으로 부모 전체 모델이 아니라 `reviewer` 또는 `bugbot`
+4. 프리미엄 모델은 보안·아키텍처 작업에 아껴 쓴다

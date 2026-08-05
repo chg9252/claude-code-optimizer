@@ -1,23 +1,23 @@
 <!-- agent-model-optimizer:start -->
 
-## Model routing
+## 모델 라우팅
 
-Route work by task complexity. Match your model selection in Windsurf to these tiers:
+작업 난이도로 일을 라우팅한다. Windsurf의 모델 선택을 아래 등급에 맞춘다:
 
-| Task | Tier | Windsurf guidance |
-|------|------|-------------------|
-| Codebase search, file discovery | fast | Use Cascade Fast / lightweight mode |
-| Shell, git, CI scripts | fast | Use Cascade Fast |
-| Implementation, refactoring | balanced | Default coding model |
-| Tests | balanced | Default coding model |
-| Code review, debugging | balanced-thinking | Standard model; allow reasoning time |
-| Security, architecture | high-thinking | Most capable model available |
+| 작업 | 등급 | Windsurf 가이드 |
+|------|------|-----------------|
+| 코드베이스 검색, 파일 발견 | fast | Cascade Fast / 경량 모드 사용 |
+| 셸, git, CI 스크립트 | fast | Cascade Fast 사용 |
+| 구현, 리팩터링 | balanced | 기본 코딩 모델 |
+| 테스트 | balanced | 기본 코딩 모델 |
+| 코드 리뷰, 디버깅 | balanced-thinking | 표준 모델, 추론 시간 허용 |
+| 보안, 아키텍처 | high-thinking | 가용한 최고 성능 모델 |
 
-### Delegation habits
+### 위임 습관
 
-- Do exploration and search in a **fast** tier before reading entire files
-- Run terminal work without upgrading model unless errors need deep analysis
-- Use **high-thinking** only for security review, architecture, and complex migrations
-- Do not use the most capable model for grep, glob, or formatting tasks
+- 파일 전체를 읽기 전에 **fast** 등급으로 탐색·검색을 먼저 한다
+- 오류에 깊은 분석이 필요한 게 아니면 모델을 올리지 않고 터미널 작업을 한다
+- **high-thinking**은 보안 리뷰, 아키텍처, 복잡한 마이그레이션에만 쓴다
+- grep, glob, 포맷팅 작업에 최고 성능 모델을 쓰지 않는다
 
 <!-- agent-model-optimizer:end -->
